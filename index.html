@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iceland Ring Road — May 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --midnight: #0a1628; --navy: #112236; --navy-light: #1a3050;
+      --glacier: #a8d8ea; --ice: #d9f0f7;
+      --aurora-green: #4ecb8d; --aurora-teal: #22d3ee; --aurora-purple: #a78bfa;
+      --gold: #f5c842; --white: #ffffff; --text: #e2e8f0; --muted: #7f9bb5;
+      --card-bg: rgba(255,255,255,0.04); --card-border: rgba(168,216,234,0.12);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Inter',sans-serif; background:var(--midnight); color:var(--text); line-height:1.7; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 2rem; height:60px;
+      background:rgba(10,22,40,0.88); backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(168,216,234,0.08);
+    }
+    .nav-brand { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--white); letter-spacing:0.03em; }
+    .nav-brand span { color:var(--aurora-green); }
+    .nav-links { display:flex; gap:1.8rem; list-style:none; }
+    .nav-links a { font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); text-decoration:none; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--aurora-teal); }
+
+    /* HERO */
+    .hero {
+      position:relative; min-height:100vh;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:2rem; overflow:hidden;
+    }
+    .hero-photo {
+      position:absolute; inset:0; z-index:0;
+      background-image:url('https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1800&q=80');
+      background-size:cover; background-position:center 40%;
+    }
+    .hero-photo::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(180deg,rgba(6,14,26,0.55) 0%,rgba(10,22,40,0.65) 50%,rgba(10,22,40,0.95) 100%);
+    }
+    .aurora-wrap { position:absolute; top:0; left:0; right:0; height:55%; overflow:hidden; z-index:1; }
+    .ab { position:absolute; left:-20%; width:140%; border-radius:50%; filter:blur(55px); opacity:0; animation:aurora-drift ease-in-out infinite; }
+    .ab:nth-child(1){height:200px;top:-60px;background:linear-gradient(90deg,transparent,rgba(78,203,141,0.35),rgba(34,211,238,0.25),transparent);animation-duration:15s;animation-delay:0s;}
+    .ab:nth-child(2){height:160px;top:60px;background:linear-gradient(90deg,transparent,rgba(167,139,250,0.3),rgba(78,203,141,0.2),transparent);animation-duration:19s;animation-delay:4s;}
+    .ab:nth-child(3){height:130px;top:150px;background:linear-gradient(90deg,transparent,rgba(34,211,238,0.2),rgba(167,139,250,0.25),transparent);animation-duration:17s;animation-delay:8s;}
+    @keyframes aurora-drift{0%{opacity:0;transform:translateX(-8%) scaleY(1);}20%{opacity:1;}50%{transform:translateX(7%) scaleY(1.2);}80%{opacity:0.7;}100%{opacity:0;transform:translateX(-5%) scaleY(1);}}
+    .hero-content { position:relative; z-index:2; max-width:780px; }
+    .hero-eyebrow { display:inline-block; margin-bottom:1.4rem; background:rgba(78,203,141,0.15); border:1px solid rgba(78,203,141,0.4); color:var(--aurora-green); font-size:0.72rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; padding:0.4rem 1.2rem; border-radius:999px; }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(3.5rem,9vw,6.5rem); font-weight:700; line-height:1.0; letter-spacing:-0.02em; margin-bottom:0.3rem; background:linear-gradient(135deg,#fff 20%,#c8e8f5 55%,#4ecb8d 90%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .hero-subtitle { font-family:'Playfair Display',serif; font-size:clamp(1.1rem,3vw,1.7rem); font-style:italic; color:var(--glacier); margin-bottom:1.4rem; font-weight:400; }
+    .hero-desc { color:rgba(226,232,240,0.8); font-size:0.98rem; max-width:520px; margin:0 auto 2.5rem; line-height:1.8; text-shadow:0 1px 4px rgba(0,0,0,0.5); }
+    .hero-stats { display:flex; gap:2.5rem; justify-content:center; flex-wrap:wrap; margin-bottom:2.5rem; }
+    .hstat { display:flex; flex-direction:column; align-items:center; gap:0.2rem; }
+    .hstat-val { font-size:1.9rem; font-weight:700; color:var(--white); font-family:'Playfair Display',serif; }
+    .hstat-label { font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(168,216,234,0.7); }
+    .hero-cta { display:inline-flex; align-items:center; gap:0.6rem; background:linear-gradient(135deg,var(--aurora-green),var(--aurora-teal)); color:var(--midnight); font-weight:700; font-size:0.88rem; padding:0.85rem 2.2rem; border-radius:999px; text-decoration:none; letter-spacing:0.05em; text-transform:uppercase; box-shadow:0 0 40px rgba(78,203,141,0.4); transition:transform 0.2s,box-shadow 0.2s; }
+    .hero-cta:hover { transform:translateY(-2px); box-shadow:0 0 55px rgba(78,203,141,0.55); }
+    .scroll-hint { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:0.5rem; color:rgba(168,216,234,0.6); font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; animation:float 2.5s ease-in-out infinite; }
+    @keyframes float{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+
+    /* PHOTO STRIP */
+    .photo-strip { display:grid; grid-template-columns:repeat(4,1fr); height:280px; }
+    .strip-photo { overflow:hidden; position:relative; }
+    .strip-photo img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; display:block; }
+    .strip-photo:hover img { transform:scale(1.07); }
+    .strip-label { position:absolute; bottom:0; left:0; right:0; padding:0.7rem; background:linear-gradient(transparent,rgba(0,0,0,0.7)); color:var(--white); font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; }
+
+    /* WHY MAY */
+    .why-may { background:rgba(78,203,141,0.06); border-top:1px solid rgba(78,203,141,0.15); border-bottom:1px solid rgba(78,203,141,0.15); padding:2.5rem 1.5rem; }
+    .why-may-inner { max-width:1100px; margin:0 auto; display:flex; flex-wrap:wrap; gap:2rem; align-items:center; }
+    .why-may-title { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--aurora-green); flex:0 0 auto; }
+    .why-items { display:flex; flex-wrap:wrap; gap:0.8rem; }
+    .why-item { display:flex; align-items:center; gap:0.5rem; background:rgba(78,203,141,0.1); border:1px solid rgba(78,203,141,0.2); border-radius:999px; padding:0.4rem 1rem; font-size:0.82rem; color:var(--ice); font-weight:500; }
+    .why-item .dot { width:6px; height:6px; border-radius:50%; background:var(--aurora-green); flex-shrink:0; }
+
+    /* SECTIONS */
+    section { padding:5rem 1.5rem; }
+    .container { max-width:1100px; margin:0 auto; }
+    .section-eyebrow { font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--aurora-green); font-weight:600; margin-bottom:0.5rem; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:700; color:var(--white); margin-bottom:0.7rem; }
+    .section-desc { color:var(--muted); font-size:0.95rem; max-width:560px; }
+    .section-header { margin-bottom:3rem; }
+
+    /* DAY CARDS */
+    #itinerary { background:var(--midnight); }
+    .days-grid { display:flex; flex-direction:column; gap:2rem; }
+    .day-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:20px; overflow:hidden; transition:border-color 0.3s,box-shadow 0.3s; }
+    .day-card:hover { border-color:rgba(168,216,234,0.28); box-shadow:0 8px 40px rgba(0,0,0,0.4); }
+
+    .day-photo { position:relative; height:240px; overflow:hidden; }
+    .day-photo img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; display:block; }
+    .day-card:hover .day-photo img { transform:scale(1.04); }
+    .day-photo-overlay { position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0.1) 0%,rgba(10,22,40,0.85) 100%); }
+    .day-photo-content { position:absolute; bottom:0; left:0; right:0; padding:1.4rem 1.8rem; display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .day-photo-left { display:flex; align-items:flex-end; gap:1rem; }
+    .day-badge { width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--aurora-green),var(--aurora-teal)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; color:var(--midnight); flex-shrink:0; }
+    .day-arrival .day-badge { background:linear-gradient(135deg,var(--aurora-purple),var(--aurora-teal)); }
+    .day-departure .day-badge { background:linear-gradient(135deg,#f5c842,#ff8c42); }
+    .day-title { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--white); font-weight:700; line-height:1.3; text-shadow:0 2px 8px rgba(0,0,0,0.6); }
+    .day-date { font-size:0.76rem; color:rgba(168,216,234,0.8); margin-top:0.15rem; }
+    .day-meta-pills { display:flex; gap:0.5rem; flex-wrap:wrap; }
+    .pill { font-size:0.72rem; font-weight:600; letter-spacing:0.04em; padding:0.3rem 0.85rem; border-radius:999px; }
+    .pill-drive { background:rgba(34,211,238,0.18); color:var(--aurora-teal); border:1px solid rgba(34,211,238,0.3); }
+    .pill-region { background:rgba(168,216,234,0.12); color:var(--glacier); border:1px solid rgba(168,216,234,0.22); }
+
+    .day-body { padding:1.8rem; }
+    .attractions { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+    .attraction { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:1rem 1.1rem; transition:background 0.2s,border-color 0.2s; }
+    .attraction:hover { background:rgba(255,255,255,0.06); border-color:rgba(168,216,234,0.2); }
+    .att-top { display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.4rem; }
+    .att-name { font-weight:600; font-size:0.9rem; color:var(--white); line-height:1.3; }
+    .stars-rating { color:var(--gold); font-size:0.72rem; white-space:nowrap; flex-shrink:0; margin-top:2px; }
+    .att-desc { font-size:0.8rem; color:var(--muted); line-height:1.6; }
+    .att-note { font-size:0.75rem; color:var(--aurora-teal); margin-top:0.4rem; font-style:italic; }
+    .att-warning { font-size:0.75rem; color:#fb923c; margin-top:0.4rem; }
+
+    .day-footer { display:flex; flex-wrap:wrap; gap:1rem; padding:1rem 1.8rem; background:rgba(0,0,0,0.18); border-top:1px solid var(--card-border); font-size:0.8rem; color:var(--muted); }
+    .day-footer-item { display:flex; gap:0.4rem; align-items:flex-start; }
+    .day-footer-item strong { color:var(--glacier); font-weight:600; }
+
+    .special-card { padding:1.5rem 1.8rem; }
+    .special-note { background:rgba(78,203,141,0.07); border:1px solid rgba(78,203,141,0.2); border-radius:12px; padding:1rem 1.2rem; font-size:0.85rem; color:var(--ice); line-height:1.7; }
+    .special-note strong { color:var(--aurora-green); }
+    .checklist { list-style:none; margin-top:0.8rem; }
+    .checklist li { display:flex; gap:0.6rem; padding:0.3rem 0; font-size:0.85rem; color:var(--muted); }
+    .checklist li::before { content:'✓'; color:var(--aurora-green); font-weight:700; flex-shrink:0; }
+    .departure-timeline { display:flex; flex-direction:column; gap:0.7rem; }
+    .tl-item { display:flex; gap:1rem; align-items:flex-start; }
+    .tl-time { font-size:0.82rem; font-weight:600; color:var(--glacier); width:70px; flex-shrink:0; }
+    .tl-text { font-size:0.85rem; color:var(--muted); }
+    .farewell-line { font-family:'Playfair Display',serif; font-size:1.2rem; font-style:italic; color:var(--aurora-green); margin-top:1.5rem; text-align:center; }
+
+    /* HOTELS */
+    #hotels { background:rgba(255,255,255,0.015); }
+    .hotels-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.2rem; }
+    .hotel-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; overflow:hidden; transition:border-color 0.2s,transform 0.2s; }
+    .hotel-card:hover { border-color:rgba(168,216,234,0.25); transform:translateY(-2px); }
+    .hotel-photo { height:140px; overflow:hidden; }
+    .hotel-photo img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; display:block; }
+    .hotel-card:hover .hotel-photo img { transform:scale(1.06); }
+    .hotel-info { padding:1.1rem 1.3rem; }
+    .hotel-night { font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); font-weight:500; }
+    .hotel-name { font-weight:600; font-size:0.95rem; color:var(--white); margin:0.2rem 0; }
+    .hotel-region { font-size:0.78rem; color:var(--glacier); margin-bottom:0.5rem; }
+    .hotel-kitchen { display:inline-block; font-size:0.72rem; font-weight:600; padding:0.2rem 0.7rem; border-radius:999px; width:fit-content; }
+    .kitchen-yes { background:rgba(78,203,141,0.12); color:var(--aurora-green); border:1px solid rgba(78,203,141,0.25); }
+    .kitchen-no  { background:rgba(251,146,60,0.1); color:#fb923c; border:1px solid rgba(251,146,60,0.2); }
+    .hotel-note { font-size:0.78rem; color:var(--muted); line-height:1.5; margin-top:0.5rem; }
+    .hotel-tip { margin-top:2rem; padding:1.2rem 1.5rem; background:rgba(245,200,66,0.07); border:1px solid rgba(245,200,66,0.2); border-radius:14px; font-size:0.85rem; color:var(--text); line-height:1.7; }
+    .hotel-tip strong { color:var(--gold); }
+
+    /* OPTIONAL */
+    #optional { background:var(--midnight); }
+    .optional-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:1.2rem; }
+    .opt-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; overflow:hidden; transition:border-color 0.2s,transform 0.2s; }
+    .opt-card:hover { border-color:rgba(167,139,250,0.3); transform:translateY(-3px); }
+    .opt-photo { height:130px; overflow:hidden; }
+    .opt-photo img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; display:block; }
+    .opt-card:hover .opt-photo img { transform:scale(1.07); }
+    .opt-info { padding:1rem 1.1rem; }
+    .opt-icon { font-size:1.2rem; margin-bottom:0.4rem; }
+    .opt-name { font-weight:600; font-size:0.9rem; color:var(--white); margin-bottom:0.3rem; }
+    .opt-desc { font-size:0.78rem; color:var(--muted); line-height:1.6; }
+
+    /* TIPS */
+    #tips { background:rgba(255,255,255,0.015); }
+    .tips-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.2rem; }
+    .tip-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:1.5rem; }
+    .tip-icon { font-size:1.6rem; margin-bottom:0.7rem; }
+    .tip-title { font-weight:600; font-size:0.92rem; color:var(--white); margin-bottom:0.7rem; }
+    .tip-items { list-style:none; display:flex; flex-direction:column; gap:0.4rem; }
+    .tip-items li { font-size:0.8rem; color:var(--muted); padding-left:1rem; position:relative; line-height:1.5; }
+    .tip-items li::before { content:'•'; position:absolute; left:0; color:var(--aurora-green); }
+
+    /* FOOTER */
+    footer { position:relative; text-align:center; padding:5rem 2rem 3rem; overflow:hidden; }
+    .footer-bg { position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1600&q=80'); background-size:cover; background-position:center; }
+    .footer-bg::after { content:''; position:absolute; inset:0; background:rgba(10,22,40,0.88); }
+    .footer-inner { position:relative; z-index:1; }
+    .footer-title { font-family:'Playfair Display',serif; font-size:1.7rem; color:var(--white); margin-bottom:0.5rem; }
+    .footer-tagline { font-size:0.9rem; color:var(--muted); margin-bottom:1.5rem; font-style:italic; }
+    .footer-gems { color:var(--aurora-green); font-size:0.85rem; letter-spacing:0.05em; margin-bottom:2rem; }
+    .footer-copy { font-size:0.75rem; color:rgba(127,155,181,0.5); }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .photo-strip{grid-template-columns:repeat(2,1fr); height:360px;}
+      nav{padding:0 1rem;} .nav-links{display:none;}
+      .day-photo{height:200px;}
+      .day-photo-content{padding:1rem 1.2rem;}
+      .attractions{grid-template-columns:1fr;}
+      .day-body,.day-footer{padding:1.2rem;}
+    }
+    @media(max-width:480px){
+      .photo-strip{grid-template-columns:1fr; height:auto;}
+      .strip-photo{height:180px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Iceland <span>✦</span> May 2026</div>
+  <ul class="nav-links">
+    <li><a href="#itinerary">Itinerary</a></li>
+    <li><a href="#hotels">Hotels</a></li>
+    <li><a href="#optional">Extras</a></li>
+    <li><a href="#tips">Tips</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="aurora-wrap"><div class="ab"></div><div class="ab"></div><div class="ab"></div></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Ring Road Road Trip</div>
+    <h1>Iceland</h1>
+    <p class="hero-subtitle">May 8 – 19, 2026</p>
+    <p class="hero-desc">A land of waterfalls, glaciers, black-sand beaches, and the midnight sun. Counter-clockwise around the Ring Road in 11 days.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-val">11</span><span class="hstat-label">Days</span></div>
+      <div class="hstat"><span class="hstat-val">2,100</span><span class="hstat-label">km driven</span></div>
+      <div class="hstat"><span class="hstat-val">40+</span><span class="hstat-label">Attractions</span></div>
+      <div class="hstat"><span class="hstat-val">11</span><span class="hstat-label">Stays</span></div>
+    </div>
+    <a href="#itinerary" class="hero-cta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      View Itinerary
+    </a>
+  </div>
+  <div class="scroll-hint">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    scroll
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div class="photo-strip">
+  <div class="strip-photo">
+    <img src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=600&q=80" alt="Skógafoss waterfall" loading="lazy">
+    <div class="strip-label">Waterfalls</div>
+  </div>
+  <div class="strip-photo">
+    <img src="https://images.unsplash.com/photo-1551009175-15bda7af5cdc?auto=format&fit=crop&w=600&q=80" alt="Glacier lagoon icebergs" loading="lazy">
+    <div class="strip-label">Glaciers</div>
+  </div>
+  <div class="strip-photo">
+    <img src="https://images.unsplash.com/photo-1529963183134-61a90db47eaf?auto=format&fit=crop&w=600&q=80" alt="Kirkjufell mountain" loading="lazy">
+    <div class="strip-label">Mountains</div>
+  </div>
+  <div class="strip-photo">
+    <img src="https://images.unsplash.com/photo-1520769669658-f07657f5a307?auto=format&fit=crop&w=600&q=80" alt="Northern lights Iceland" loading="lazy">
+    <div class="strip-label">Aurora</div>
+  </div>
+</div>
+
+<!-- WHY MAY -->
+<div class="why-may">
+  <div class="why-may-inner">
+    <div class="why-may-title">Why May is magical ✨</div>
+    <div class="why-items">
+      <div class="why-item"><span class="dot"></span>Up to 19 hours of daylight</div>
+      <div class="why-item"><span class="dot"></span>Puffin nesting season starts</div>
+      <div class="why-item"><span class="dot"></span>Ring Road fully open</div>
+      <div class="why-item"><span class="dot"></span>Fewer crowds than summer</div>
+      <div class="why-item"><span class="dot"></span>Mild 3–10°C weather</div>
+    </div>
+  </div>
+</div>
+
+<!-- ITINERARY -->
+<section id="itinerary">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Day by Day</p>
+      <h2 class="section-title">The Full Itinerary</h2>
+      <p class="section-desc">Counter-clockwise around the Ring Road — from the South Coast to the North, then back through the Golden Circle.</p>
+    </div>
+    <div class="days-grid">
+
+      <!-- DAY 0 -->
+      <div class="day-card day-arrival">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80" alt="Iceland arrival night" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D0</div>
+              <div><div class="day-title">Arrival in Iceland</div><div class="day-date">Friday, May 8 · Keflavík Airport</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-region">Keflavík</span>
+              <span class="pill pill-drive">✈ Lands 11:30 PM</span>
+            </div>
+          </div>
+        </div>
+        <div class="special-card">
+          <div class="special-note">
+            <strong>Late arrival night.</strong> Because of the 11:30 PM landing, skip sightseeing tonight. Head straight to the Aurora Hotel (5 minutes from the terminal) and rest up. Day 1 is packed.
+            <ul class="checklist">
+              <li>Grab Icelandic króna or use card (widely accepted everywhere)</li>
+              <li>Buy a SIM or enable international roaming</li>
+              <li>Download offline maps — signal thins out on the Ring Road</li>
+              <li>Pick up rental car in the morning</li>
+            </ul>
+          </div>
+        </div>
+        <div class="day-footer">
+          <div class="day-footer-item"><strong>Stay:</strong> Aurora Hotel, Keflavík — 5 min from KEF terminal</div>
+        </div>
+      </div>
+
+      <!-- DAY 1 -->
+      <div class="day-card">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=1200&q=80" alt="Skogafoss waterfall South Coast Iceland" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D1</div>
+              <div><div class="day-title">South Coast Waterfalls & Black Beach</div><div class="day-date">Saturday, May 9 · Keflavík → Vestri Pétursey</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-drive">🚗 ~270 km · 3h 40m</span>
+              <span class="pill pill-region">South Coast</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="attractions">
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Seljalandsfoss</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">A 60 m waterfall you can walk behind — one of the only in the world. Best light in late afternoon.</div>
+              <div class="att-note">⏱ 1 hr · Bring a waterproof jacket — you will get misted.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Skógafoss</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">25 m wide, 60 m tall curtain of water. Climb the 527 steps for a top-down view and often a rainbow at the base.</div>
+              <div class="att-note">⏱ 30 min base · 1 hr with stairs.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Dyrhólaey Viewpoint</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Dramatic ocean cliff with a natural stone arch. May is puffin nesting season — bring binoculars. Sunset is unreal.</div>
+              <div class="att-note">⚠ Puffin zone closes May 1–Jun 25 near lighthouse. Upper area stays open.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Reynisfjara Beach</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Volcanic black sand, basalt columns, and the Reynisdrangar sea stacks. Iconic and unmissable.</div>
+              <div class="att-warning">⚠ Sneaker waves have killed tourists. Never turn your back to the ocean. Stay 30+ m from the water.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Gljúfrabúi & Kvernufoss</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Gljúfrabúi: a hidden waterfall inside a narrow canyon — wade through a stream to reach it. Kvernufoss is a quieter alternative.</div>
+              <div class="att-note">Wear waterproof shoes for Gljúfrabúi.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-footer">
+          <div class="day-footer-item"><strong>Lunch:</strong> Gamla Fjósið (lamb), Halldórskaffi, Black Crust Pizza in Vík</div>
+          <div class="day-footer-item"><strong>Grocery:</strong> Krónan Vík — stock up before check-in</div>
+          <div class="day-footer-item"><strong>Stay:</strong> Vestri Pétursey (kitchen)</div>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-card">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1515658323406-25d61c141a6e?auto=format&fit=crop&w=1200&q=80" alt="Iceland canyon and glacier" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D2</div>
+              <div><div class="day-title">Canyons, Caves & the Black Glacier</div><div class="day-date">Sunday, May 10 · Vestri Pétursey → Lækjarhús Farm</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-drive">🚗 ~270 km · 3h 40m</span>
+              <span class="pill pill-region">Skaftafell Area</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="attractions">
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Hálsanefshellir & Yoda Cave</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Basalt column cave at Reynisfjara. Gígjagjá ("Yoda Cave"): a moss-covered lava tube shaped like Yoda's head.</div>
+              <div class="att-note">Sharp rocks — firm shoes required. ⏱ 45 min.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Fjaðrárgljúfur Canyon</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">A 100 m deep, 2 km long serpentine canyon carved by glacial meltwater. Viewing platforms line the rim.</div>
+              <div class="att-note">Justin Bieber-famous — arrive early to beat crowds.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Svartifoss (Black Falls)</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Hexagonal basalt columns frame a black waterfall — the inspiration for Reykjavík's Hallgrímskirkja church.</div>
+              <div class="att-note">⏱ 1.5 km hike each way (45 min).</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Svínafellsjökull Glacier</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Blue-white ice and black volcanic ash stripes. Filmed as "north of the Wall" in Game of Thrones.</div>
+              <div class="att-note">⏱ 20 min to viewpoint. Guided ice walks available.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Múlagljúfur Canyon</span><span class="stars-rating">★</span></div>
+              <div class="att-desc">A hidden gem — steep trail leads to an epic canyon with a waterfall. Less crowded than Fjaðrárgljúfur.</div>
+              <div class="att-note">⏱ 2 hr round-trip. Skip if short on time.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-footer">
+          <div class="day-footer-item"><strong>Food:</strong> Stock up at Krónan Vík. Freysnes gas station has hot food.</div>
+          <div class="day-footer-item"><strong>Stay:</strong> Lækjarhús Farm (kitchen · 1 private + 1 shared bath)</div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="day-card">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1551009175-15bda7af5cdc?auto=format&fit=crop&w=1200&q=80" alt="Jokulsarlon glacier lagoon icebergs" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D3</div>
+              <div><div class="day-title">Glacier Lagoon & Batman Mountain</div><div class="day-date">Monday, May 11 · Lækjarhús → Höfn</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-drive">🚗 ~160 km · 2h 40m</span>
+              <span class="pill pill-region">SE Iceland — Shortest Drive!</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="attractions">
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Jökulsárlón Glacier Lagoon</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Icebergs break off Breiðamerkurjökull glacier and drift in a deep lagoon. Seals often swim among the floes. Boat tours Apr–Nov.</div>
+              <div class="att-note">Pay small fee at Viking Café for boat tours.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Diamond Beach</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Right across the road from the lagoon. Icebergs wash ashore onto black sand — they glitter like diamonds at sunrise/sunset.</div>
+              <div class="att-note">Every iceberg is unique and temporary.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Stokksnes / Vestrahorn</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">The 454 m "Batman Mountain" over black-sand beach with reflecting pools at low tide. A photographer's dream.</div>
+              <div class="att-note">Pay small fee at Viking Café. Check tide times!</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Fjallsjökull Viewpoint</span><span class="stars-rating">★★</span></div>
+              <div class="att-desc">A quieter glacier lagoon next to Jökulsárlón. Fewer tourists — walk right up to the glacier face.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-footer">
+          <div class="day-footer-item"><strong>Dinner:</strong> Pakkhús in Höfn (langoustine — highly recommended)</div>
+          <div class="day-footer-item"><strong>Grocery:</strong> Netto in Höfn</div>
+          <div class="day-footer-item"><strong>Stay:</strong> Höfn Inn Guesthouse</div>
+        </div>
+      </div>
+
+      <!-- DAY 4 -->
+      <div class="day-card">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1200&q=80" alt="East Fjords Iceland landscape" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D4</div>
+              <div><div class="day-title">East Fjords & Hengifoss</div><div class="day-date">Tuesday, May 12 · Höfn → Egilsstaðir</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-drive">🚗 ~270 km · 3h 55m</span>
+              <span class="pill pill-region">East Iceland</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="attractions">
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Hengifoss</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">A 128 m waterfall against red clay and ancient lava layer stripes. Iceland's 3rd tallest. Pass Litlanesfoss (basalt columns) on the way up.</div>
+              <div class="att-note">⏱ 2.5 km hike up (45 min–1 hr each way). Bring water.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Jökulsá á Dal Viewpoint</span><span class="stars-rating">★★</span></div>
+              <div class="att-desc">Canyon with panoramic river views en route to Egilsstaðir. Worth a 20-minute photo stop.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">East Fjords Coastal Drive</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">The zigzag coastal road is a highlight in itself — waterfalls on every bend, dramatic fjord scenery throughout.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-footer">
+          <div class="day-footer-item"><strong>Stay:</strong> Skipalækur Farm Apartments, Egilsstaðir (kitchen · lake views)</div>
+        </div>
+      </div>
+
+      <!-- DAY 5 -->
+      <div class="day-card">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1474767164752-9e8f58db8bf4?auto=format&fit=crop&w=1200&q=80" alt="Dettifoss powerful waterfall Iceland" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D5</div>
+              <div><div class="day-title">Stuðlagil Canyon & Dettifoss</div><div class="day-date">Wednesday, May 13 · Egilsstaðir → Akureyri</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-drive">🚗 ~330 km · 4h 30m</span>
+              <span class="pill pill-region">North Iceland</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="attractions">
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Stuðlagil Canyon</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Iceland's newest natural wonder — revealed after a dam was built in 2008. Hexagonal basalt columns frame glacier-blue water.</div>
+              <div class="att-note">East bank = 5-min walk (top view). West bank = 5 km hike (close-up). Choose one!</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Dettifoss</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Europe's most powerful waterfall — 100 m wide, 44 m tall, 193 m³/sec. The ground literally shakes when you stand beside it.</div>
+              <div class="att-note">Road 862 (west) = paved. Road 864 (east) = gravel but better view.</div>
+            </div>
+          </div>
+          <div class="special-note">
+            <strong>Arriving in Akureyri</strong> — "Capital of the North." Iceland's 2nd largest city at the head of Eyjafjörður fjord. Real cafés, breweries, a botanical garden, and traffic lights shaped like hearts.
+          </div>
+        </div>
+        <div class="day-footer">
+          <div class="day-footer-item"><strong>Dinner:</strong> LYST Café or Pylsuvagninn (famous hot dogs)</div>
+          <div class="day-footer-item"><strong>Grocery:</strong> Nettó, Bónus, Krónan, or Extra (24hr)</div>
+          <div class="day-footer-item"><strong>Stay:</strong> Hoepfner Historical House, Akureyri (kitchen)</div>
+        </div>
+      </div>
+
+      <!-- DAY 6 -->
+      <div class="day-card">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80" alt="Myvatn geothermal landscape Iceland" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D6</div>
+              <div><div class="day-title">Geothermal Wonderland — Mývatn Loop</div><div class="day-date">Thursday, May 14 · Akureyri loop (stay in Akureyri)</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-drive">🚗 ~266 km loop</span>
+              <span class="pill pill-region">Lake Mývatn</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="attractions">
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Hverir / Námaskarð</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">A surreal Mars-like field of boiling mud pots, steaming fumaroles, and sulfur-yellow earth. Utterly alien and unforgettable.</div>
+              <div class="att-note">Stay on marked paths — the ground is scalding. ⏱ 45 min.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Lake Mývatn</span><span class="stars-rating">★★</span></div>
+              <div class="att-desc">Shallow volcanic lake with lava formations (Dimmuborgir), pseudo-craters (Skútustaðir), and birdlife. Don't miss the Mývatn Nature Baths.</div>
+              <div class="att-note">Midges can swarm in May — bring a face net.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Goðafoss</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">"Waterfall of the Gods" — a 30 m wide horseshoe falls where pagan idols were thrown when Iceland converted to Christianity in year 1000.</div>
+              <div class="att-note">Both sides accessible. Bridge view is best. ⏱ 30 min.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-footer">
+          <div class="day-footer-item"><strong>Dinner:</strong> Rub 23 (sushi fusion), Bryggjan (seafood), or Einstök brewery</div>
+          <div class="day-footer-item"><strong>Optional:</strong> Sundlaug Akureyrar heated pool (open until 9 PM)</div>
+          <div class="day-footer-item"><strong>Stay:</strong> Hoepfner Historical House (2nd night)</div>
+        </div>
+      </div>
+
+      <!-- DAY 7 -->
+      <div class="day-card">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=1200&q=80" alt="Akureyri Iceland town" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D7</div>
+              <div><div class="day-title">Akureyri & Heading West</div><div class="day-date">Friday, May 15 · Akureyri → Hvammstangi</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-drive">🚗 ~210 km · 2h 37m</span>
+              <span class="pill pill-region">NW Iceland</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="attractions">
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Akureyri (morning)</span><span class="stars-rating">★★</span></div>
+              <div class="att-desc">Explore before heading west: Botanical Garden, Akureyri Museum, and Akureyrarkirkja Church with sweeping fjord views.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Hvítserkur (optional detour)</span><span class="stars-rating">★</span></div>
+              <div class="att-desc">A 15 m basalt sea stack resembling a drinking rhinoceros. Folklore: a petrified troll caught by sunrise trying to destroy a convent bell.</div>
+              <div class="att-note">Adds ~47 km detour (1 hr). Personal note: "Would drop Hvítserkur." Decide based on energy.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-footer">
+          <div class="day-footer-item"><strong>Grocery:</strong> Kaupfélag Vestur in Hvammstangi — closes 4–6 PM, arrive early!</div>
+          <div class="day-footer-item"><strong>Stay:</strong> Bessastaðir Guesthouse (kitchen · quiet countryside)</div>
+        </div>
+      </div>
+
+      <!-- DAY 8 -->
+      <div class="day-card">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1529963183134-61a90db47eaf?auto=format&fit=crop&w=1200&q=80" alt="Kirkjufell mountain Snaefellsnes Iceland" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D8</div>
+              <div><div class="day-title">Snæfellsnes Peninsula</div><div class="day-date">Saturday, May 16 · Hvammstangi → Akranes</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-drive">🚗 ~366 km · 4h 52m — Long day!</span>
+              <span class="pill pill-region">Snæfellsnes</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="attractions">
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Kirkjufell (Church Mountain)</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Iceland's most-photographed mountain — a 463 m arrowhead peak rising beside the sea. The Game of Thrones arrowhead mountain. Shoot it from Kirkjufellsfoss for the iconic composition.</div>
+              <div class="att-note">302 km detour adds 1.5 hr — worth every minute.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Ingjaldshóll Church</span><span class="stars-rating">★★</span></div>
+              <div class="att-desc">Oldest concrete church in the world (1903). Columbus is said to have stayed here in 1477.</div>
+              <div class="att-note">Adds ~1 hr. Consider dropping if pressed for time.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Deildartunguhver Hot Spring</span><span class="stars-rating">★★</span></div>
+              <div class="att-desc">Europe's most powerful hot spring — 180 L/sec of 97°C water. Krauma thermal baths on-site for a soak.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Akranes Town</span><span class="stars-rating">★</span></div>
+              <div class="att-desc">Seaside town with historic shipwrecks and a picturesque lighthouse. Good dinner stop on the way to the hotel.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-footer">
+          <div class="day-footer-item"><strong>Grocery:</strong> Krónan / Bónus</div>
+          <div class="day-footer-item"><strong>Stay:</strong> Hotel Laxárbakki (kitchen · restaurant on-site)</div>
+        </div>
+      </div>
+
+      <!-- DAY 9 -->
+      <div class="day-card">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1480497490787-505ec076689f?auto=format&fit=crop&w=1200&q=80" alt="Golden Circle Geysir Iceland" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D9</div>
+              <div><div class="day-title">The Golden Circle</div><div class="day-date">Sunday, May 17 · Akranes → Reykjavík via Golden Circle</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-drive">🚗 ~290 km · 4h 30m</span>
+              <span class="pill pill-region">Golden Circle → Reykjavík</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="attractions">
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Þingvellir National Park</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">UNESCO site. Walk between the North American and Eurasian tectonic plates. Also where Iceland founded its parliament in 930 AD.</div>
+              <div class="att-note">Öxarárfoss waterfall is inside the park.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Geysir</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">The original geyser that named all geysers. Strokkur erupts 20–40 m every 6–10 minutes.</div>
+              <div class="att-note">Stand upwind! ⏱ 45 min.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Gullfoss</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">A two-tier, 32 m cascade dropping into a narrow canyon. In 1907 a woman threatened to throw herself in to save it from being dammed.</div>
+              <div class="att-note">Upper and lower viewing platforms. ⏱ 1 hr.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Brúarfoss</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">"The bluest waterfall in Iceland" — glacier-fed turquoise water. Less famous, far less crowded.</div>
+              <div class="att-note">⏱ 3.5 km hike each way (~2 hr total).</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Kerið Crater</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">A 3,000-year-old volcanic crater with vivid red walls and a turquoise lake inside.</div>
+              <div class="att-note">Small fee (400 ISK). ⏱ 30 min.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-footer">
+          <div class="day-footer-item"><strong>Dinner:</strong> ROK (lamb) or Café Loki (famous for rye bread ice cream)</div>
+          <div class="day-footer-item"><strong>Stay:</strong> Rey Apartment, Reykjavík (kitchen · central)</div>
+        </div>
+      </div>
+
+      <!-- DAY 10 -->
+      <div class="day-card">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1548032885-b5e38734688a?auto=format&fit=crop&w=1200&q=80" alt="Blue Lagoon Iceland geothermal spa" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D10</div>
+              <div><div class="day-title">Volcanoes, Lagoons & Reykjavík</div><div class="day-date">Monday, May 18 · Reykjavík loop</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-drive">🚗 ~115 km · 1h 55m</span>
+              <span class="pill pill-region">Reykjanes · Reykjavík</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="attractions">
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Seltún Geothermal Area</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Boardwalk through bubbling mud pots, hissing fumaroles, and rainbow-colored earth. Free, quieter than Hverir.</div>
+              <div class="att-note">⏱ 45 min. Open 24/7.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Geldingadalir Volcano</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Site of the famous 2021–2023 eruptions. Walk to the cooled lava field. Actively monitored.</div>
+              <div class="att-warning">⚠ Check safetravel.is before going — the region is volcanically active.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Blue Lagoon</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">World-famous geothermal spa — milky-blue silica-rich water at 38°C. Touristy but still amazing. Alternative: Sky Lagoon.</div>
+              <div class="att-note">📅 Book 2–4 weeks ahead. ⏱ 2 hr visit.</div>
+            </div>
+            <div class="attraction">
+              <div class="att-top"><span class="att-name">Explore Reykjavík</span><span class="stars-rating">★★★</span></div>
+              <div class="att-desc">Hallgrímskirkja tower (best city view), Harpa concert hall, Sun Voyager sculpture, Laugavegur shopping street.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-footer">
+          <div class="day-footer-item"><strong>Grocery:</strong> Last run for tomorrow's breakfast</div>
+          <div class="day-footer-item"><strong>Stay:</strong> Rey Apartment, Reykjavík (final night)</div>
+        </div>
+      </div>
+
+      <!-- DAY 11 -->
+      <div class="day-card day-departure">
+        <div class="day-photo">
+          <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=80" alt="Iceland aurora farewell" loading="lazy">
+          <div class="day-photo-overlay"></div>
+          <div class="day-photo-content">
+            <div class="day-photo-left">
+              <div class="day-badge">D11</div>
+              <div><div class="day-title">Farewell, Iceland</div><div class="day-date">Tuesday, May 19 · Flight 9:30 AM</div></div>
+            </div>
+            <div class="day-meta-pills">
+              <span class="pill pill-drive">✈ Departs 9:30 AM</span>
+              <span class="pill pill-region">~50 km to airport</span>
+            </div>
+          </div>
+        </div>
+        <div class="special-card">
+          <div class="departure-timeline">
+            <div class="tl-item"><span class="tl-time">5:30 AM</span><span class="tl-text">Wake up and pack — grab a light breakfast</span></div>
+            <div class="tl-item"><span class="tl-time">5:45 AM</span><span class="tl-text">Drive to Keflavík Airport (~50 min)</span></div>
+            <div class="tl-item"><span class="tl-time">6:30 AM</span><span class="tl-text">Return rental car</span></div>
+            <div class="tl-item"><span class="tl-time">7:30 AM</span><span class="tl-text">Check-in and security (2-hour buffer)</span></div>
+            <div class="tl-item"><span class="tl-time">9:30 AM</span><span class="tl-text">Flight departs ✈</span></div>
+          </div>
+          <div class="farewell-line">Takk fyrir, Ísland — "Thank you, Iceland."</div>
+        </div>
+      </div>
+
+    </div><!-- /days-grid -->
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section id="hotels">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Where You'll Sleep</p>
+      <h2 class="section-title">Hotels & Stays</h2>
+      <p class="section-desc">All 11 nights — from airport hotels to farm stays to city apartments.</p>
+    </div>
+    <div class="hotels-grid">
+
+      <div class="hotel-card">
+        <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Hotel" loading="lazy"></div>
+        <div class="hotel-info">
+          <div class="hotel-night">Night 0 · May 8</div>
+          <div class="hotel-name">Aurora Hotel</div>
+          <div class="hotel-region">Keflavík</div>
+          <span class="hotel-kitchen kitchen-no pill">No kitchen</span>
+          <div class="hotel-note">5 min from KEF terminal — ideal for late-night arrivals.</div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?auto=format&fit=crop&w=600&q=80" alt="Farm stay Iceland" loading="lazy"></div>
+        <div class="hotel-info">
+          <div class="hotel-night">Night 1 · May 9</div>
+          <div class="hotel-name">Vestri Pétursey</div>
+          <div class="hotel-region">South Coast</div>
+          <span class="hotel-kitchen kitchen-yes pill">Kitchen ✓</span>
+          <div class="hotel-note">Farm-style. Stock up on groceries in Vík before check-in.</div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1499678329028-101435549a4e?auto=format&fit=crop&w=600&q=80" alt="Rural Iceland" loading="lazy"></div>
+        <div class="hotel-info">
+          <div class="hotel-night">Night 2 · May 10</div>
+          <div class="hotel-name">Lækjarhús Farm Holidays</div>
+          <div class="hotel-region">Skaftafell Area</div>
+          <span class="hotel-kitchen kitchen-yes pill">Kitchen ✓</span>
+          <div class="hotel-note">1 private + 1 shared bath. Rural setting near glaciers.</div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1551009175-15bda7af5cdc?auto=format&fit=crop&w=600&q=80" alt="Hofn Iceland" loading="lazy"></div>
+        <div class="hotel-info">
+          <div class="hotel-night">Night 3 · May 11</div>
+          <div class="hotel-name">Höfn Inn Guesthouse</div>
+          <div class="hotel-region">Höfn, SE Iceland</div>
+          <span class="hotel-kitchen kitchen-no pill">No kitchen</span>
+          <div class="hotel-note">Eat out tonight — try Pakkhús for langoustine.</div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=600&q=80" alt="East Iceland" loading="lazy"></div>
+        <div class="hotel-info">
+          <div class="hotel-night">Night 4 · May 12</div>
+          <div class="hotel-name">Skipalækur Farm Apartments</div>
+          <div class="hotel-region">Egilsstaðir, East</div>
+          <span class="hotel-kitchen kitchen-yes pill">Kitchen ✓</span>
+          <div class="hotel-note">Self-catering apartment with lake views.</div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80" alt="Akureyri accommodation" loading="lazy"></div>
+        <div class="hotel-info">
+          <div class="hotel-night">Nights 5 & 6 · May 13–14</div>
+          <div class="hotel-name">Hoepfner Historical House</div>
+          <div class="hotel-region">Akureyri, North</div>
+          <span class="hotel-kitchen kitchen-yes pill">Kitchen ✓</span>
+          <div class="hotel-note">Historic house in town centre. 2-night base for Mývatn loop.</div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=600&q=80" alt="Northwest Iceland countryside" loading="lazy"></div>
+        <div class="hotel-info">
+          <div class="hotel-night">Night 7 · May 15</div>
+          <div class="hotel-name">Bessastaðir Guesthouse</div>
+          <div class="hotel-region">NW near Hvammstangi</div>
+          <span class="hotel-kitchen kitchen-yes pill">Kitchen ✓</span>
+          <div class="hotel-note">Quiet countryside stop.</div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1529963183134-61a90db47eaf?auto=format&fit=crop&w=600&q=80" alt="West Iceland" loading="lazy"></div>
+        <div class="hotel-info">
+          <div class="hotel-night">Night 8 · May 16</div>
+          <div class="hotel-name">Hotel Laxárbakki</div>
+          <div class="hotel-region">Akranes / West Coast</div>
+          <span class="hotel-kitchen kitchen-yes pill">Kitchen ✓</span>
+          <div class="hotel-note">Restaurant on-site.</div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-photo"><img src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=600&q=80" alt="Reykjavik apartment" loading="lazy"></div>
+        <div class="hotel-info">
+          <div class="hotel-night">Nights 9 & 10 · May 17–18</div>
+          <div class="hotel-name">Rey Apartment</div>
+          <div class="hotel-region">Reykjavík</div>
+          <span class="hotel-kitchen kitchen-yes pill">Kitchen ✓</span>
+          <div class="hotel-note">Central — walk to bars, restaurants, and shops. Final 2 nights.</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="hotel-tip">
+      <strong>💡 Kitchen tip:</strong> 9 out of 11 nights have a kitchen. Hit Bónus, Krónan, or Nettó before rural check-ins — groceries run 30–40% cheaper than restaurant meals on the road.
+    </div>
+  </div>
+</section>
+
+<!-- OPTIONAL ACTIVITIES -->
+<section id="optional">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Bonus Ideas</p>
+      <h2 class="section-title">Optional Activities</h2>
+      <p class="section-desc">If the schedule allows — or to bookmark for a future trip.</p>
+    </div>
+    <div class="optional-grid">
+
+      <div class="opt-card">
+        <div class="opt-photo"><img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=500&q=80" alt="Geothermal baths Iceland" loading="lazy"></div>
+        <div class="opt-info"><div class="opt-icon">♨️</div><div class="opt-name">Mývatn Nature Baths</div><div class="opt-desc">Northern "Blue Lagoon" — warmer waters, much smaller crowds. Near Lake Mývatn (Day 6).</div></div>
+      </div>
+
+      <div class="opt-card">
+        <div class="opt-photo"><img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80" alt="Puffins Iceland" loading="lazy"></div>
+        <div class="opt-info"><div class="opt-icon">🐦</div><div class="opt-name">Puffin Watching</div><div class="opt-desc">May is nesting season. Best spots: Dyrhólaey cliffs, Vestmannaeyjar, Látrabjarg.</div></div>
+      </div>
+
+      <div class="opt-card">
+        <div class="opt-photo"><img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=500&q=80" alt="Whale watching Iceland" loading="lazy"></div>
+        <div class="opt-info"><div class="opt-icon">🐋</div><div class="opt-name">Whale Watching, Húsavík</div><div class="opt-desc">"Whale capital" of Europe. Humpbacks, minkes, orcas. 3-hour tours from North Iceland.</div></div>
+      </div>
+
+      <div class="opt-card">
+        <div class="opt-photo"><img src="https://images.unsplash.com/photo-1551009175-15bda7af5cdc?auto=format&fit=crop&w=500&q=80" alt="Glacier hike Iceland" loading="lazy"></div>
+        <div class="opt-info"><div class="opt-icon">🧊</div><div class="opt-name">Glacier Hike</div><div class="opt-desc">Guided 3-hr walks on Sólheimajökull or Svínafellsjökull. Crampons provided. Must be guided.</div></div>
+      </div>
+
+      <div class="opt-card">
+        <div class="opt-photo"><img src="https://images.unsplash.com/photo-1548032885-b5e38734688a?auto=format&fit=crop&w=500&q=80" alt="Sky Lagoon Reykjavik" loading="lazy"></div>
+        <div class="opt-info"><div class="opt-icon">🌊</div><div class="opt-name">Sky Lagoon</div><div class="opt-desc">2021-opened lagoon in Reykjavík with infinity edge overlooking the Atlantic. More local feel than Blue Lagoon.</div></div>
+      </div>
+
+      <div class="opt-card">
+        <div class="opt-photo"><img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=500&q=80" alt="Northern lights Iceland" loading="lazy"></div>
+        <div class="opt-info"><div class="opt-icon">🌌</div><div class="opt-name">Northern Lights Tour</div><div class="opt-desc">May is too bright — 19 hours of daylight. Plan for an autumn/winter return!</div></div>
+      </div>
+
+      <div class="opt-card">
+        <div class="opt-photo"><img src="https://images.unsplash.com/photo-1515658323406-25d61c141a6e?auto=format&fit=crop&w=500&q=80" alt="Ice cave Iceland" loading="lazy"></div>
+        <div class="opt-info"><div class="opt-icon">❄️</div><div class="opt-name">Ice Cave Tour</div><div class="opt-desc">Katla or Vatnajökull caves. Most open Nov–Mar; a few summer caves exist near glaciers.</div></div>
+      </div>
+
+      <div class="opt-card">
+        <div class="opt-photo"><img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=500&q=80" alt="Highland F-roads Iceland 4x4" loading="lazy"></div>
+        <div class="opt-info"><div class="opt-icon">🛻</div><div class="opt-name">Highland F-roads (4×4)</div><div class="opt-desc">Opens late June. Landmannalaugar, Þórsmörk. Requires a 4×4 rental — epic for a future trip.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Be Prepared</p>
+      <h2 class="section-title">Practical Tips</h2>
+      <p class="section-desc">Weather, driving, food, money, and safety — everything to know before you go.</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🧥</div>
+        <div class="tip-title">Weather & Packing</div>
+        <ul class="tip-items">
+          <li>Temperature: 3–10°C (37–50°F)</li>
+          <li>Wind is the real enemy — windproof shell essential</li>
+          <li>Layers: thermal base + fleece + waterproof jacket</li>
+          <li>Waterproof hiking boots — non-negotiable</li>
+          <li>Swimsuit for lagoons and hot springs</li>
+          <li>Eye mask — 19 hrs of daylight!</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🚗</div>
+        <div class="tip-title">Driving in Iceland</div>
+        <ul class="tip-items">
+          <li>Ring Road (Route 1) is paved and 2-lane</li>
+          <li>Speed: 90 km/h paved, 80 km/h gravel</li>
+          <li>Gas stations: pay at pump with card + PIN</li>
+          <li>Single-lane bridges — always yield</li>
+          <li>Check road.is and safetravel.is daily</li>
+          <li>Get insurance with SCDW/GP for gravel roads</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🍽️</div>
+        <div class="tip-title">Food & Money</div>
+        <ul class="tip-items">
+          <li>Cards accepted everywhere — even public toilets</li>
+          <li>Tap water is pure glacier water — free & delicious</li>
+          <li>Must try: lamb, skyr, hot dogs, rye bread</li>
+          <li>Grocery stores: Bónus (cheapest), Nettó, Krónan</li>
+          <li>Alcohol only at state "Vínbúðin" stores</li>
+          <li>Tipping is NOT expected</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">⚠️</div>
+        <div class="tip-title">Safety & Etiquette</div>
+        <ul class="tip-items">
+          <li>Weather changes fast — never underestimate it</li>
+          <li>Never off-road drive — fragile moss, huge fines</li>
+          <li>Respect all cliff and waterfall barriers</li>
+          <li>Reynisfjara: sneaker waves kill — always stay back</li>
+          <li>Emergency number: 112 (also via app)</li>
+          <li>Hot tap water smells of sulfur — totally normal</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bg"></div>
+  <div class="footer-inner">
+    <div class="footer-title">11 Days. 2,100 km. Memories for a lifetime.</div>
+    <div class="footer-tagline">Drive safe · Chase waterfalls · Soak in lagoons · Watch the sky</div>
+    <div class="footer-gems">✦ &nbsp; Iceland Ring Road &nbsp; · &nbsp; May 8–19, 2026 &nbsp; ✦</div>
+    <div class="footer-copy">Crafted for Songvit &nbsp;·&nbsp; v3 Final</div>
+  </div>
+</footer>
+
+</body>
+</html>
